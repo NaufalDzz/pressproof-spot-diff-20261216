@@ -1,0 +1,70 @@
+/* PRESSPROOF overlays: Ivory Codex, Velvet 144-Plate Gallery, Parchment Verdict Sheet */
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 40; }
+.parchment { background: linear-gradient(#fbf6e8,#f1e3c4); border: 3px solid #7d5824; box-shadow: inset 0 0 0 2px #d8b56c, 0 18px 42px rgba(24,15,5,.42); color: var(--ink); }
+
+.sheet-top { justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid #c9a667; }
+.dark-top { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.sheet-top h1 { font-size: 24px; letter-spacing: .08em; color: #2d1807; }
+.dark-top h1 { font-size: 22px; color: var(--gold); }
+.sheet-sub { font-size: 12px; color: #674b2b; }
+.dark-sub { font-size: 11.5px; color: #b4c7ba; }
+
+.codex-overlay { background: radial-gradient(circle at 50% 40%,#f8f0dc,#ebdcc0 72%,#d8c29c); }
+.codex-sheet, .gallery-sheet { border-radius: 10px; }
+.codex-sheet { width: 1248px; height: 774px; padding: 14px 18px; gap: 11px; }
+.codex-verdict-ribbon { gap: 10px; padding: 6px 14px; border-radius: 8px; background: linear-gradient(#ffe7a3,#e5b755); border: 2px solid #784210; box-shadow: 0 2px 8px rgba(84,46,8,.22); }
+.codex-verdict-ribbon canvas { width: 44px; height: 44px; border-radius: 5px; border: 2px solid #6b3b0e; background: #fff9ec; }
+.ribbon-headline { font: 900 13.5px sans-serif; color: #260f02; }
+.ribbon-sub { font: 700 11px sans-serif; color: #543312; }
+.close-pill, .verdict-btn { border-radius: 6px; font: 800 12px sans-serif; }
+.close-pill { padding: 8px 14px; border: 1.5px solid #7a5420; background: linear-gradient(#4b3117,#2c1b0b); color: #f9e9c2; }
+
+.codex-grid, .gallery-plates-strip, .verdict-breakdown, .verdict-slips-list { display: grid; }
+.codex-grid { flex: 1; grid-template-columns: repeat(6,1fr); grid-template-rows: repeat(3,1fr); gap: 10px; }
+.codex-card { justify-content: space-between; padding: 7px 8px 6px; border-radius: 7px; background: linear-gradient(#fffdf7,#f5ebd4); border: 1.5px solid #b89455; }
+.codex-card-head, .codex-card-foot { display: flex; justify-content: space-between; align-items: center; }
+.codex-kind-name { font: 800 12px Georgia, serif; color: #2b1708; }
+.codex-imp-tag { font: 800 9px sans-serif; padding: 1px 5px; border-radius: 99px; color: #fffaf0; text-transform: uppercase; }
+.codex-card canvas { width: 100%; height: 118px; border-radius: 4px; border: 1px solid #8a6938; }
+.codex-card-foot { font-size: 10px; color: #5b4123; }
+.codex-count { font-weight: 800; color: #8f321e; }
+
+.gallery-overlay { background: radial-gradient(ellipse at 50% 25%,#162822,#0b1411 75%,#060b09); }
+.gallery-sheet { width: 1256px; height: 780px; background: linear-gradient(180deg,#13221d,#0b1411); border: 2px solid #c49a48; padding: 12px 14px; gap: 8px; }
+.summary-chip { font: 800 11px sans-serif; padding: 5px 10px; background: rgba(214,174,94,.14); border: 1px solid #e8c06c; color: #f8dea0; }
+.gallery-rooms { flex: 1; justify-content: space-between; gap: 5px; }
+.gallery-row { gap: 8px; padding: 4px 6px; border-radius: 6px; background: rgba(255,244,210,.04); border: 1px solid rgba(214,174,94,.18); }
+.gallery-room-meta { width: 194px; flex: 0 0 194px; gap: 2px; }
+.gallery-room-name { font: 700 11.8px Georgia, serif; color: #f5d88b; }
+.gallery-room-rule { font-size: 10px; color: #a9bdb0; }
+.gallery-plates-strip { flex: 1; grid-template-columns: repeat(18,1fr); gap: 4px; }
+
+.plate-thumb-btn { position: relative; padding: 0; border: 1px solid var(--gilt); border-radius: 3px; background: #101916; overflow: hidden; height: 62px; }
+.plate-thumb-btn.is-current { border: 2px solid #ffdf89; box-shadow: 0 0 8px rgba(255,223,137,.65); }
+.plate-thumb-btn canvas { display: block; width: 100%; height: 100%; }
+.plate-thumb-num { position: absolute; left: 2px; bottom: 1px; font: 800 8.5px sans-serif; color: #fff6dc; background: rgba(12,16,14,.72); padding: 0 3px; border-radius: 2px; }
+.plate-thumb-seal { position: absolute; top: 2px; right: 2px; width: 11px; height: 11px; border-radius: 50%; background: #d79c35; border: 1px solid #301a05; color: #241304; font: 900 7.5px sans-serif; display: flex; align-items: center; justify-content: center; }
+
+.verdict-overlay { background: rgba(8,13,11,.76); }
+.verdict-card { width: 680px; border-radius: 12px; padding: 20px 24px; gap: 12px; }
+.verdict-stamp-row { gap: 16px; padding-bottom: 12px; border-bottom: 2px solid #c9a35f; }
+.verdict-stamp-row canvas { width: 84px; height: 84px; border-radius: 8px; border: 2px solid #7a521b; background: #fff9eb; }
+.verdict-headline-box { flex: 1; }
+.verdict-badge { display: inline-block; font: 800 11px sans-serif; padding: 2px 9px; background: #a53022; color: #fff6e6; }
+.verdict-headline-box h2 { font-size: 26px; color: #2a1405; margin-top: 3px; }
+.verdict-headline-box p { font-size: 13px; color: #6a4c2a; }
+.verdict-score-box { align-items: flex-end; }
+.verdict-total { font: 700 36px/1 Georgia, serif; color: #9e2d1f; }
+.verdict-pts-label { font-size: 10px; letter-spacing: .14em; color: #70502b; }
+.verdict-imp-pick { gap: 6px; padding: 8px 10px; border-radius: 7px; background: rgba(182,128,42,.16); border: 1.5px solid #b58435; justify-content: space-between; }
+.verdict-pick-lbl { font: 800 11px sans-serif; color: #6e2616; }
+.verdict-imp-btn { padding: 5px 10px; font-size: 11px; }
+.verdict-breakdown { grid-template-columns: repeat(4,1fr); gap: 8px; }
+.breakdown-cell { background: rgba(255,252,242,.72); border: 1px solid #c5a265; border-radius: 6px; padding: 8px; text-align: center; }
+.breakdown-val { display: block; font: 700 18px Georgia, serif; }
+.breakdown-lbl { font-size: 10px; color: #6c4d2a; }
+.verdict-slips-list { grid-template-columns: repeat(2,1fr); gap: 6px 14px; max-height: 180px; overflow-y: auto; font-size: 12px; }
+.verdict-actions { justify-content: flex-end; gap: 10px; padding-top: 8px; border-top: 1px solid #c9a35f; }
+.verdict-btn { padding: 9px 16px; }
+.verdict-btn.secondary { background: #e9d7b2; border: 1.5px solid #8a642c; color: #2f1b0a; }
+.verdict-btn.primary { background: linear-gradient(180deg,#b83726,#862216); border: 1.5px solid #59130b; color: #fff6e5; }

@@ -1,19 +1,88 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block Dodger</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRESSPROOF — The Printer's Devil</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles/desk.css">
+  <link rel="stylesheet" href="./styles/overlays.css">
 </head>
 <body>
-<canvas id="game" aria-label="Block Dodger: move the paddle left and right to dodge falling blocks and catch coins"></canvas>
-<p id="status" role="status" aria-live="polite"></p>
-<script type="module" src="./src/main.js"></script>
+<div class="clip-stage"><div id="viewport-root" class="viewport-root">
+  <div id="press-desk" class="press-desk col">
+    <header id="proof-header" class="proof-header row">
+      <div class="row gap-m"><span class="brand-title serif">PRESSPROOF</span><span id="room-badge" class="room-badge pill bold"></span></div>
+      <div class="header-plate row"><span id="plate-title" class="plate-title serif"></span><span id="plate-meta" class="plate-meta"></span></div>
+      <div class="row gap-m">
+        <span id="streak-pill" class="streak-pill pill bold"></span>
+        <div class="stat-group col"><span class="stat-label">SCORE</span><span id="score-value" class="stat-value serif">0</span></div>
+        <div id="timer-group" class="stat-group timer-group col"><span class="stat-label">PRESS IN</span><span id="timer-value" class="stat-value timer-value serif">2:00</span></div>
+        <button id="btn-mute" class="icon-btn btn">♪</button>
+      </div>
+    </header>
+    <main id="twin-stage" class="twin-stage row">
+      <div id="master-frame" class="gilt-frame"><canvas id="canvas-master" width="1200" height="1040"></canvas><div class="brass-plaque serif nw">MASTER WOODBLOCK</div></div>
+      <div id="proof-frame" class="gilt-frame">
+        <canvas id="canvas-proof" width="1200" height="1040"></canvas>
+        <div id="roller-banner" class="roller-banner row pill hidden"><span class="roller-arrow">◀</span><span id="roller-text"></span></div>
+        <div id="proof-plaque" class="brass-plaque serif nw">PRESS PROOF</div>
+      </div>
+      <div id="imp-cue-banner" class="imp-cue-banner pill bold hidden"><span id="imp-cue-text"></span></div>
+    </main>
+    <section id="proof-log" class="proof-log row"><span class="log-heading bold nw">PROOFREADER'S LOG</span><div id="log-entries" class="log-entries row nw"></div></section>
+    <footer id="imp-dock" class="imp-dock row">
+      <div class="slips-counter row"><span id="slips-remaining-num" class="remaining-num serif">8</span><div class="col"><span class="remaining-title bold">SLIPS LEFT</span><span id="slips-sub" class="remaining-sub nw"></span></div></div>
+      <div id="imp-roster" class="imp-roster row"></div>
+      <div class="dock-tools col">
+        <div class="folio-tally row"><span class="tally-main bold">144 PLATES · 1,584 SLIPS</span><span class="tally-sub">18 slip kinds · 8 press rooms</span></div>
+        <div class="tool-buttons row">
+          <button id="btn-lantern" class="tool-btn tool-lantern bold btn nw"><span class="tool-key">H</span>LANTERN<span id="lantern-pips" class="lantern-pips">●●●</span></button>
+          <button id="btn-loupe" class="tool-btn bold btn nw"><span class="tool-key">Z</span>2.4× LOUPE</button>
+          <button id="btn-blink" class="tool-btn bold btn nw"><span class="tool-key">F</span>BLINK</button>
+          <button id="btn-codex" class="tool-btn bold btn nw"><span class="tool-key">C</span>CODEX</button>
+          <button id="btn-gallery" class="tool-btn bold btn nw"><span class="tool-key">G</span>GALLERY</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <section id="codex-overlay" class="overlay codex-overlay hidden">
+    <div class="codex-sheet parchment col">
+      <div class="sheet-top row">
+        <div><h1 class="serif">THE PRINTER'S CODEX</h1><p class="sheet-sub">18 woodblock slip kinds · live engraved specimens across 4 Press Imps</p></div>
+        <div class="codex-verdict-ribbon row"><canvas id="codex-imp-stamp" width="44" height="44"></canvas><div class="col"><span id="ribbon-headline" class="ribbon-headline"></span><span id="ribbon-sub" class="ribbon-sub"></span></div></div>
+        <button id="btn-close-codex" class="close-pill btn">✕ RETURN [C]</button>
+      </div>
+      <div id="codex-grid" class="codex-grid"></div>
+    </div>
+  </section>
+  <section id="gallery-overlay" class="overlay gallery-overlay hidden">
+    <div class="gallery-sheet col">
+      <div class="sheet-top row dark-top">
+        <div><h1 class="serif">THE 144-PLATE FOLIO GALLERY</h1><p class="sheet-sub dark-sub">8 Press Rooms × 18 Editions across 12 storybook worlds · click any plate to proof</p></div>
+        <div class="row gap-s"><span class="summary-chip pill">144 PLATES</span><span class="summary-chip pill">1,584 VERIFIED SLIPS</span><span class="summary-chip pill">18 SLIP KINDS</span><button id="btn-close-gallery" class="close-pill btn">✕ RETURN [G]</button></div>
+      </div>
+      <div id="gallery-rooms" class="gallery-rooms col"></div>
+    </div>
+  </section>
+  <section id="verdict-overlay" class="overlay verdict-overlay hidden">
+    <div class="verdict-card parchment col">
+      <div class="verdict-stamp-row row">
+        <canvas id="verdict-portrait" width="96" height="96"></canvas>
+        <div class="verdict-headline-box"><span id="verdict-badge" class="verdict-badge pill"></span><h2 id="verdict-title" class="serif"></h2><p id="verdict-subtitle"></p></div>
+        <div class="verdict-score-box col"><span id="verdict-total" class="verdict-total serif">0</span><span class="verdict-pts-label">POINTS</span></div>
+      </div>
+      <div id="verdict-imp-pick" class="verdict-imp-pick row hidden"></div>
+      <div id="verdict-breakdown" class="verdict-breakdown"></div>
+      <div id="verdict-slips-list" class="verdict-slips-list"></div>
+      <div class="verdict-actions row">
+        <button id="btn-verdict-replay" class="verdict-btn secondary btn">RE-PROOF [R]</button>
+        <button id="btn-verdict-gallery" class="verdict-btn secondary btn">GALLERY [G]</button>
+        <button id="btn-verdict-next" class="verdict-btn primary btn">NEXT PLATE [N] →</button>
+      </div>
+    </div>
+  </section>
+</div></div>
+<script type="module" src="./core/app.js"></script>
 </body>
 </html>
