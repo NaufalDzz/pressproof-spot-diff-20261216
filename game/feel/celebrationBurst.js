@@ -1,42 +1,40 @@
-// Gold-leaf confetti and wax-seal spark bursts on slip discovery and plate sealing.
+export function drawCelebrationBurst(ctx, burst, viewWidth) {
+  if (!burst || burst.life <= 0) return;
+  const alpha = Math.min(1, burst.life / 0.45);
+  const cx = Math.min(viewWidth - 118, Math.max(118, burst.x));
+  const cy = Math.max(54, burst.y);
 
-import { logicalToProof } from '../rules/mirrorCoords.js';
-
-export const createBurstSystem = () => [];
-
-export function spawnSealBurst(particles, x, y, count = 18) {
-  const colors = ['#f7d06b', '#e66c3e', '#fff2c2', '#d48d2b'];
-  for (let i = 0; i < count; i += 1) {
-    const a = (Math.PI * 2 * i) / count + (i % 3) * 0.14;
-    const spd = 34 + (i % 5) * 18;
-    particles.push({
-      x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 18,
-      size: 2.4 + (i % 3) * 1.2, color: colors[i % 4], age: 0, life: 0.62 + (i % 4) * 0.1,
-    });
-  }
-}
-
-export function stepAndDrawBursts(ctx, particles, dt, side, transform, shouldStep) {
-  if (!particles.length) return;
   ctx.save();
-  for (let i = particles.length - 1; i >= 0; i -= 1) {
-    const p = particles[i];
-    if (shouldStep) {
-      p.age += dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.vy += 90 * dt;
-      if (p.age >= p.life) {
-        particles.splice(i, 1);
-        continue;
-      }
-    }
-    const pos = side === 'proof' ? logicalToProof(p.x, p.y, transform) : { x: p.x, y: p.y };
-    ctx.globalAlpha = Math.max(0, 1 - p.age / p.life);
-    ctx.fillStyle = p.color;
+  ctx.globalAlpha = alpha;
+
+  for (let i = 0; i < 8; i += 1) {
+    const ang = (i / 8) * Math.PI * 2 + burst.life * 1.4;
+    const rx = cx + Math.cos(ang) * 78;
+    const ry = cy + Math.sin(ang) * 28;
+    ctx.fillStyle = i % 2 === 0 ? '#f6cf65' : '#fff6d6';
     ctx.beginPath();
-    ctx.arc(pos.x, pos.y, p.size, 0, Math.PI * 2);
+    ctx.arc(rx, ry, i % 2 === 0 ? 3.5 : 2.3, 0, Math.PI * 2);
     ctx.fill();
   }
+
+  const w = 178;
+  const h = 44;
+  ctx.fillStyle = 'rgba(46, 26, 12, 0.94)';
+  ctx.strokeStyle = '#f0c054';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#ffe07a';
+  ctx.font = 'bold 18px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(burst.headline, cx, cy - 6);
+
+  ctx.fillStyle = '#f5ead4';
+  ctx.font = '600 10.5px Georgia, serif';
+  ctx.fillText(burst.subline, cx, cy + 12);
   ctx.restore();
 }

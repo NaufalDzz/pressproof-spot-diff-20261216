@@ -1,7 +1,7 @@
-// PRESSPROOF — The Printer's Devil (make.fun best-spot-the-difference-game-20261216-0400).
-// Offline static browser spot-the-difference game: 144 hand-inked plates across 12 storybook worlds,
-// 8 escalating Press Rooms (Mirror, Gaslamp, Inverted, Live Brass Ink Roller), 18 named Slip Kinds,
-// 4 illustrated Press Imps, 2x HiDPI synchronized 2.4x Brass Loupe, and 1,584 pixel-verified slips.
+// SPINWRIGHT — Twin 3D Rotating Miniature Worlds (make.fun best-spot-the-difference-game-20261216-0400).
+// Offline static Three.js 3D spot-the-difference game: 144 rotating miniature models across 12 worlds,
+// 6 escalating Bench Tiers (Turnaround, Moving Sun, Mirror Bench, Lantern Dusk), 20 named 3D Slip Kinds,
+// 4 illustrated Guild Apprentices, 2.5x synchronized optical loupe, and 1,728 verified 3D slips.
 //
 // Serve locally with `node serve.ts` and open http://localhost:8080.
 // Build the submission dossier locally with:
