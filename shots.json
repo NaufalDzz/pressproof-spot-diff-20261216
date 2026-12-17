@@ -1,6 +1,6 @@
 [
   { "name": "1-cover.jpg", "query": "?shot=cover" },
-  { "name": "2-backside-dusk.jpg", "query": "?shot=backside" },
-  { "name": "3-verdict-codex.jpg", "query": "?shot=verdict" },
+  { "name": "2-backside-sunset.jpg", "query": "?shot=backside" },
+  { "name": "3-verdict-proof.jpg", "query": "?shot=verdict" },
   { "name": "4-guild-gallery.jpg", "query": "?shot=gallery" }
 ]

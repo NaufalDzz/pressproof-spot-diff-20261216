@@ -3,38 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPINWRIGHT — Twin 3D Rotating Miniature Worlds</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%233b2313' stroke='%23d5a54a' stroke-width='3'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23f4ce74' font-size='16' font-family='Georgia'%3ES%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles/workshop.css">
-  <link rel="stylesheet" href="./styles/stage.css">
-  <link rel="stylesheet" href="./styles/sheets.css">
+  <title>SPINWRIGHT — Twin 3D Miniature Worlds</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232e1e14' stroke='%23d9a84e' stroke-width='3'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23f8d984' font-size='17' font-family='Georgia' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles/workshop-palette.css">
+  <link rel="stylesheet" href="./styles/twin-stage-layout.css">
+  <link rel="stylesheet" href="./styles/verdict-and-gallery.css">
 </head>
 <body>
-  <div id="workshop" class="workshop">
-    <header id="top-header" class="top-header"></header>
-    <main class="bench-main">
-      <div id="dusk-banner" class="dusk-banner hidden"></div>
-      <div class="turntable-row">
-        <section id="master-pane" class="stage-pane">
-          <div class="stage-badge left-badge">MASTER MODEL</div>
-          <canvas id="master-gl" class="gl-canvas"></canvas>
-          <canvas id="master-fx" class="fx-canvas"></canvas>
-        </section>
-        <aside id="sundial-column" class="sundial-column"></aside>
-        <section id="copy-pane" class="stage-pane">
-          <div id="copy-badge" class="stage-badge left-badge">FORGED COPY</div>
-          <div id="round-back-pill" class="round-back-pill"></div>
-          <canvas id="copy-gl" class="gl-canvas"></canvas>
-          <canvas id="copy-fx" class="fx-canvas"></canvas>
-        </section>
-      </div>
-      <div id="find-strip" class="find-strip"></div>
+  <div id="workshop" class="ws">
+    <header id="craftsman-header" class="hdr"></header>
+    <div id="hook-ribbon" class="rib"></div>
+    <main id="twin-stage-row" class="stage">
+      <div id="backside-banner" class="bban hidden"></div>
+      <section id="master-pane" class="pane">
+        <div class="bdg b-m">MASTER MODEL</div>
+        <canvas id="master-gl" class="gl"></canvas>
+        <canvas id="master-fx" class="fx"></canvas>
+      </section>
+      <div class="seam"><div id="compass-notch" class="notch">35°</div></div>
+      <section id="copy-pane" class="pane">
+        <div class="bdg b-c">FORGED COPY</div>
+        <div id="backside-pill" class="bpill"></div>
+        <canvas id="copy-gl" class="gl"></canvas>
+        <canvas id="copy-fx" class="fx"></canvas>
+      </section>
     </main>
-    <footer id="apprentice-tray" class="apprentice-tray"></footer>
+    <footer class="bench">
+      <section id="found-log-panel" class="half lh"></section>
+      <section id="suspect-lineup-panel" class="half"></section>
+    </footer>
   </div>
-  <div id="verdict-sheet" class="modal-backdrop hidden"></div>
-  <div id="codex-modal" class="modal-backdrop hidden"></div>
-  <div id="gallery-modal" class="modal-backdrop hidden"></div>
-  <script type="module" src="./core/main.js"></script>
+  <div id="verdict-sheet" class="modal hidden"></div>
+  <div id="gallery-modal" class="modal hidden"></div>
+  <div id="codex-modal" class="modal hidden"></div>
+  <script type="module" src="./core/boot-spinwright.js"></script>
 </body>
 </html>

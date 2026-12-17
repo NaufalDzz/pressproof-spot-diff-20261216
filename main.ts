@@ -1,7 +1,7 @@
-// SPINWRIGHT — Twin 3D Rotating Miniature Worlds (make.fun best-spot-the-difference-game-20261216-0400).
-// Offline static Three.js 3D spot-the-difference game: 144 rotating miniature models across 12 worlds,
-// 6 escalating Bench Tiers (Turnaround, Moving Sun, Mirror Bench, Lantern Dusk), 20 named 3D Slip Kinds,
-// 4 illustrated Guild Apprentices, 2.5x synchronized optical loupe, and 1,728 verified 3D slips.
+// SPINWRIGHT V3 — Twin 3D Rotating Miniature Worlds (make.fun best-spot-the-difference-game-20261216-0400).
+// Offline static Three.js 3D spot-the-difference game: 144 rotating sunlit miniature models across 12 worlds,
+// 6 escalating Bench Tiers (Morning, Turnaround, Moving Sun, Mirror Bench, Sunset Lantern, Master Guild),
+// 20 named 3D Slip Kinds, 4 storybook Guild Apprentices, live 3D before-vs-after proof crops, and 2.5x loupe.
 //
 // Serve locally with `node serve.ts` and open http://localhost:8080.
 // Build the submission dossier locally with:
